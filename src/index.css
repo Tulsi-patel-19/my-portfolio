@@ -1,0 +1,221 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* =====================================================
+   Purple Developer Space — CSS custom properties,
+   animations, and patterns that Tailwind can't replicate
+   ===================================================== */
+
+:root {
+  --deep-plum:     #21172B;
+  --dark-purple:   #39264B;
+  --med-purple:    #68458A;
+  --soft-purple:   #9670B9;
+  --light-lav:     #C5A8E5;
+  --pale-lav:      #F3ECFA;
+  --white:         #FFFFFF;
+
+  --bg:            var(--deep-plum);
+  --bg-raise:      #2a1d38;
+  --surface:       rgba(150,112,185,0.10);
+  --border:        rgba(197,168,229,0.18);
+  --border-strong: var(--med-purple);
+  --text:          var(--pale-lav);
+  --text-dim:      var(--light-lav);
+  --text-faint:    #9c8fb8;
+  --accent:        var(--soft-purple);
+  --nav-bg:        rgba(33,23,43,0.82);
+  --shadow:        0 10px 30px rgba(18,10,26,0.45);
+  --radius:        14px;
+  --nav-h:         64px;
+}
+
+[data-theme="light"] {
+  --bg:            var(--pale-lav);
+  --bg-raise:      var(--white);
+  --surface:       rgba(104,69,138,0.07);
+  --border:        rgba(104,69,138,0.22);
+  --border-strong: var(--soft-purple);
+  --text:          var(--deep-plum);
+  --text-dim:      var(--dark-purple);
+  --text-faint:    var(--med-purple);
+  --accent:        var(--med-purple);
+  --nav-bg:        rgba(243,236,250,0.85);
+  --shadow:        0 10px 26px rgba(104,69,138,0.16);
+}
+
+/* ---- Base ---- */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--nav-h) + 12px);
+}
+
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  transition: background-color 0.35s ease, color 0.35s ease;
+}
+
+/* ---- Skip link ---- */
+.skip-link {
+  position: absolute;
+  left: -999px;
+  top: 8px;
+  background: var(--med-purple);
+  color: var(--white);
+  padding: 0.6rem 1rem;
+  border-radius: 8px;
+  z-index: 100;
+  text-decoration: none;
+}
+.skip-link:focus { left: 8px; }
+
+/* ---- Keyframes ---- */
+@keyframes spin       { to { transform: rotate(360deg); } }
+@keyframes floaty     { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+@keyframes marquee    { to { transform: translateX(-100%); } }
+@keyframes caretBlink { 50% { opacity: 0; } }
+
+/* ---- Avatar ring ---- */
+.avatar-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px dashed var(--soft-purple);
+  opacity: 0.75;
+  animation: spin 26s linear infinite;
+  pointer-events: none;
+}
+[data-theme="light"] .avatar-ring { border-color: var(--med-purple); }
+
+/* ---- Floating badges ---- */
+.float-badge {
+  position: absolute;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.9rem;
+  color: var(--accent);
+  background: var(--bg-raise);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.3rem 0.6rem;
+  box-shadow: var(--shadow);
+  animation: floaty 7s ease-in-out infinite;
+  user-select: none;
+  pointer-events: none;
+}
+
+/* ---- Tech marquee strip ---- */
+.tech-strip {
+  margin-top: clamp(2rem,5vh,3rem);
+  padding: 1rem 0 1.6rem;
+  border-top: 1px solid var(--border);
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+          mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+.tech-strip-track { display: flex; }
+.tech-strip-list {
+  display: flex;
+  align-items: center;
+  gap: 2.75rem;
+  list-style: none;
+  padding-right: 2.75rem;
+  flex-shrink: 0;
+  animation: marquee 30s linear infinite;
+  min-width: 100%;
+}
+.tech-strip:hover .tech-strip-list { animation-play-state: paused; }
+
+/* ---- Caret ---- */
+.caret {
+  display: inline-block;
+  width: 0.6ch;
+  margin-left: 2px;
+  background: var(--accent);
+  animation: caretBlink 1s steps(1) infinite;
+}
+
+/* ---- Section path ($ ~/section) ---- */
+.section-path {
+  font-family: 'JetBrains Mono', monospace;
+  color: var(--text-faint);
+  font-size: 0.85rem;
+  margin-bottom: 0.6rem;
+}
+.section-path::before { content: "$ "; color: var(--accent); }
+
+/* ---- Timeline ---- */
+.timeline {
+  list-style: none;
+  position: relative;
+  max-width: 640px;
+  padding-left: 1.9rem;
+}
+.timeline::before {
+  content: "";
+  position: absolute;
+  left: 5px; top: 8px; bottom: 8px;
+  width: 2px;
+  background: var(--soft-purple);
+  opacity: 0.5;
+}
+.timeline-dot {
+  position: absolute;
+  left: -1.9rem;
+  top: 8px;
+  width: 12px; height: 12px;
+  border-radius: 50%;
+  background: var(--med-purple);
+  box-shadow: 0 0 0 4px rgba(150,112,185,0.25);
+}
+
+/* ---- Scroll reveal ---- */
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---- Reduced motion ---- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .tech-strip-list { animation: none; flex-wrap: wrap; }
+  .avatar-ring, .float-badge, .caret { animation: none; }
+}
+
+/* ---- Shared section wrapper ---- */
+.section-wrap {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: clamp(3.5rem, 8vw, 6rem) clamp(1.25rem, 5vw, 3.5rem) 0;
+}
+
+/* ---- Section title ---- */
+.section-title {
+  font-family: 'Sora', system-ui, sans-serif;
+  font-size: clamp(1.7rem, 4vw, 2.5rem);
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  margin-bottom: 2rem;
+  color: var(--text);
+}
+
+/* ---- Mobile nav open state ---- */
+.mobile-nav-open { display: flex !important; }
+
+/* ---- Hamburger open state ---- */
+.ham-open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.ham-open span:nth-child(2) { opacity: 0; }
+.ham-open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
