@@ -46,7 +46,7 @@ function ProjectCard({ num, title, desc, tags, demo, repo }) {
         ))}
       </ul>
       <div className="flex flex-wrap gap-2 mt-5">
-        <Chip href={demo} label="live_demo ↗" placeholder="Live demo URL" />
+        {/* <Chip href={demo} label="live_demo ↗" placeholder="Live demo URL" /> */}
         <Chip href={repo} label="source_code ↗" placeholder="GitHub repo URL" />
       </div>
     </article>
@@ -57,7 +57,7 @@ function Chip({ href, label, placeholder }) {
   return (
     <a
       href={href || '#'}
-      {...(!href ? { 'data-placeholder': placeholder } : {})}
+      {...(href ? { target: '_blank', rel: 'noopener noreferrer' } : { 'data-placeholder': placeholder })}
       className="font-mono no-underline transition-colors duration-200"
       style={{
         display: 'inline-block',
@@ -75,6 +75,7 @@ function Chip({ href, label, placeholder }) {
     </a>
   )
 }
+
 
 export default function Projects() {
   const r1 = useReveal(); const r2 = useReveal()

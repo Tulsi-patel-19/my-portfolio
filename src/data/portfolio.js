@@ -102,16 +102,16 @@ export const PROJECTS = [
     title: 'API Performance Lab',
     desc:  'A workbench for testing APIs end to end. Send requests to endpoints, monitor response times, and observe an in-memory caching layer with HIT/MISS tracking. Every call is persisted as API history in MongoDB for later inspection.',
     tags:  ['Node.js', 'Express.js', 'MongoDB', 'Axios', 'React.js'],
-    demo:  null,   // replace with live URL when available
-    repo:  null,   // replace with GitHub repo URL when available
+    // demo:  null,   // replace with live URL when available
+    repo: 'https://github.com/Tulsi-patel-19/api-testing',
   },
   {
     num:   '02',
     title: 'GenAI Interview Preparation Platform',
     desc:  'A personalized interview preparation platform powered by AI. Integrates the Groq API for generation, with JWT-based authentication and bcrypt.js password hashing protecting user accounts.',
     tags:  ['Node.js', 'Express.js', 'MongoDB', 'React.js', 'Groq API', 'JWT', 'bcrypt.js'],
-    demo:  null,
-    repo:  null,
+    // demo:  null,
+    repo: 'https://github.com/Tulsi-patel-19/Gen-AI-project',
   },
 ]
 
