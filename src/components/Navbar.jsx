@@ -36,7 +36,7 @@ export default function Navbar({ theme, onToggleTheme }) {
         >
           &lt;/&gt;
         </span>
-        tulsi
+        Tulsi
       </a>
 
       {/* Desktop nav */}

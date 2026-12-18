@@ -14,6 +14,23 @@ const LinkedInIcon = () => (
   </svg>
 )
 
+const DownloadIcon = () => (
+  <svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+    <polyline points="7 10 12 15 17 10" />
+    <line x1="12" y1="15" x2="12" y2="3" />
+  </svg>
+)
+const EyeIcon = () => (
+  <svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+    <circle cx="12" cy="12" r="3" />
+  </svg>
+)
+
+// Resume PDF served from the public folder — place the file at public/Tulsi_Patel_Resume.pdf
+const RESUME_URL = '/Tulsi_Patel_Resume.pdf'
+
 const floats = [
   { text: '{ }',   cls: 'float-badge', style: { top: '-8px',  left: '6%',   animationDelay: '0s' } },
   { text: '</>',   cls: 'float-badge', style: { top: '22%',   right: '-14px', animationDelay: '1.4s' } },
@@ -67,6 +84,12 @@ export default function Hero() {
 
           <div ref={r5} className="reveal flex flex-wrap gap-3 mt-8">
             <BtnPrimary href="#contact">Contact Me</BtnPrimary>
+            <BtnPrimary href={RESUME_URL} downloadName="Tulsi_Patel_Resume.pdf">
+              <DownloadIcon /> Download Resume
+            </BtnPrimary>
+            <BtnGhost href={RESUME_URL} external>
+              <EyeIcon /> View Resume
+            </BtnGhost>
             <BtnGhost href={SOCIAL.github} external>
               <GitHubIcon /> GitHub
             </BtnGhost>
@@ -123,10 +146,11 @@ export default function Hero() {
   )
 }
 
-function BtnPrimary({ href, children }) {
+function BtnPrimary({ href, children, downloadName }) {
   return (
     <a
       href={href}
+      {...(downloadName ? { download: downloadName } : {})}
       className="inline-flex items-center gap-2 font-mono font-semibold no-underline transition-all duration-200 hover:-translate-y-0.5"
       style={{
         padding: '0.75rem 1.5rem',

@@ -10,7 +10,7 @@ export default function Footer() {
         fontSize: '0.82rem',
       }}
     >
-      © {new Date().getFullYear()} tulsi · built with React, Vite &amp; Tailwind CSS
+      © {new Date().getFullYear()} Tulsi · built with React, Vite &amp; Tailwind CSS
     </footer>
   )
 }
