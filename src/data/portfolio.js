@@ -1,12 +1,12 @@
 // All portfolio content in one place — edit here, components update automatically
 
 export const NAV_LINKS = [
-  { label: 'about',      href: '#about'      },
-  { label: 'stack',      href: '#skills'     },
-  { label: 'career',     href: '#career'     },
-  { label: 'education',  href: '#education'  },
-  { label: 'projects',   href: '#projects'   },
-  { label: 'contact-me', href: '#contact'    },
+  { label: 'About',      href: '#about'      },
+  { label: 'Stack',      href: '#skills'     },
+  { label: 'Career',     href: '#career'     },
+  { label: 'Education',  href: '#education'  },
+  { label: 'Projects',   href: '#projects'   },
+  { label: 'Contact-me', href: '#contact'    },
 ]
 
 export const TYPING_ROLES = [
